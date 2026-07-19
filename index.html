@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Maharshi Khamar — AI/Backend Engineer</title>
 <meta name="description" content="Maharshi Khamar — AI/Backend engineer shipping production systems. B.Tech Cybersecurity, Indus University.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230D0F12'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%2335A98A' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Maharshi Khamar — AI / Backend Engineer">
+<meta property="og:description" content="Building and shipping production systems — four hackathon-built applications live right now, spanning LLM integration, real-time data, and full-stack architecture.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Maharshi Khamar — AI / Backend Engineer">
+<meta name="twitter:description" content="Four live production systems. B.Tech Cybersecurity student, Indus University.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -14,8 +24,11 @@
     --muted: #6B7280;
     --line: #E5E7EB;
     --accent: #1F6F5C;
+    --accent-bright: #35A98A;
     --accent-soft: #EAF3F0;
     --card-bg: #FFFFFF;
+    --hero-bg: #0D0F12;
+    --hero-line: rgba(255,255,255,0.14);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,7 +36,9 @@
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--bg);
+    background-color: var(--bg);
+    background-image: radial-gradient(rgba(20,21,26,0.05) 1px, transparent 1px);
+    background-size: 22px 22px;
     color: var(--ink);
     font-family: 'Inter', sans-serif;
     line-height: 1.55;
@@ -31,14 +46,45 @@
   }
 
   .wrap {
-    max-width: 760px;
+    max-width: 920px;
     margin: 0 auto;
-    padding: 72px 24px 100px;
+    padding: 0 24px 100px;
   }
 
   a { color: inherit; }
 
-  /* ---------- Header ---------- */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Hero band (the one bold move) ---------- */
+
+  .hero-band {
+    position: relative;
+    background: var(--hero-bg);
+    color: #F2F3F5;
+    overflow: hidden;
+    border-bottom: 1px solid var(--hero-line);
+  }
+
+  .hero-band::before {
+    content: "";
+    position: absolute;
+    top: -180px;
+    right: -140px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(53,169,138,0.30) 0%, rgba(53,169,138,0) 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    position: relative;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 68px 24px 40px;
+  }
 
   header {
     display: flex;
@@ -47,36 +93,38 @@
     flex-wrap: wrap;
     gap: 20px;
     margin-bottom: 8px;
+    animation: fadeInUp 0.6s ease both;
   }
 
   .eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 12px;
     letter-spacing: 0.08em;
-    color: var(--muted);
+    color: var(--accent-bright);
     text-transform: uppercase;
     margin-bottom: 14px;
   }
 
   h1 {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 34px;
+    font-size: 42px;
     font-weight: 700;
-    letter-spacing: -0.01em;
-    margin-bottom: 6px;
+    letter-spacing: -0.015em;
+    margin-bottom: 8px;
+    color: #FFFFFF;
   }
 
   .role {
     font-family: 'Space Grotesk', sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 500;
-    color: var(--accent);
+    color: var(--accent-bright);
     margin-bottom: 18px;
   }
 
   .bio {
     max-width: 560px;
-    color: #383A42;
+    color: #C7CAD1;
     font-size: 15.5px;
     margin-bottom: 4px;
   }
@@ -92,8 +140,8 @@
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
     text-decoration: none;
-    color: var(--ink);
-    border: 1px solid var(--line);
+    color: #F2F3F5;
+    border: 1px solid rgba(255,255,255,0.22);
     padding: 7px 13px;
     border-radius: 6px;
     transition: border-color 0.15s ease, background 0.15s ease;
@@ -101,8 +149,37 @@
   }
 
   nav.links a:hover {
-    border-color: var(--accent);
-    background: var(--accent-soft);
+    border-color: var(--accent-bright);
+    background: rgba(53,169,138,0.12);
+  }
+
+  /* ---------- Stat strip ---------- */
+
+  .stat-strip {
+    display: flex;
+    gap: 40px;
+    margin-top: 36px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hero-line);
+    flex-wrap: wrap;
+    animation: fadeInUp 0.6s ease 0.1s both;
+  }
+
+  .stat .num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent-bright);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .stat .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9198A3;
   }
 
   /* ---------- Section framing ---------- */
@@ -122,18 +199,26 @@
 
   /* ---------- Projects ---------- */
 
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
   .project {
     background: var(--card-bg);
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 22px 24px;
-    margin-bottom: 16px;
-    transition: border-color 0.15s ease, transform 0.15s ease;
+    transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    display: flex;
+    flex-direction: column;
   }
 
   .project:hover {
-    border-color: #C9D2CF;
-    transform: translateY(-1px);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(20, 21, 26, 0.06);
   }
 
   .project-top {
@@ -216,6 +301,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 7px;
+    margin-top: auto;
   }
 
   .stack span {
@@ -247,6 +333,56 @@
   .skills-grid .vals {
     font-size: 14.5px;
     color: #383A42;
+  }
+
+  /* ---------- Achievements ---------- */
+
+  .achieve-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .achieve-row:last-child { border-bottom: none; }
+
+  .achieve-left { min-width: 0; }
+
+  .achieve-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin-right: 8px;
+  }
+
+  .achieve-event {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.03em;
+    padding: 4px 11px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .badge.pending {
+    background: #F0F1F3;
+    color: var(--muted);
+    border: 1px solid var(--line);
+  }
+
+  .badge.result {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid #D7E5E1;
+    font-weight: 600;
   }
 
   /* ---------- In progress ---------- */
@@ -281,12 +417,19 @@
 
   footer .edu b { color: var(--ink); }
 
+  @media (max-width: 760px) {
+    .projects-grid { grid-template-columns: 1fr; }
+  }
+
   @media (max-width: 600px) {
-    .wrap { padding: 48px 18px 80px; }
-    h1 { font-size: 28px; }
+    .wrap { padding: 0 18px 80px; }
+    .hero-inner { padding: 48px 18px 32px; }
+    h1 { font-size: 30px; }
+    .stat-strip { gap: 28px; }
     .skills-grid { grid-template-columns: 1fr; row-gap: 4px; }
     .skills-grid .cat { padding-top: 0; }
     .project-links { flex-direction: column; gap: 6px; align-items: flex-end; }
+    .achieve-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -296,24 +439,37 @@
 </head>
 <body>
 
-<div class="wrap">
+<div class="hero-band">
+  <div class="hero-inner">
+    <header>
+      <div>
+        <div class="eyebrow">Ahmedabad, India · Sem 3</div>
+        <h1>Maharshi Khamar</h1>
+        <div class="role">AI / Backend Engineer</div>
+        <p class="bio">Building and shipping production systems — four hackathon-built applications live right now, spanning LLM integration, real-time data, and full-stack architecture. B.Tech Cybersecurity student at Indus University, looking for a software engineering internship.</p>
+      </div>
+      <nav class="links">
+        <a href="Maharshi_Khamar_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="https://github.com/Maharshi-fyuf" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:khamarmaharshi@gmail.com">Email</a>
+        <a href="tel:+919558867076">+91 95588 67076</a>
+      </nav>
+    </header>
 
-  <header>
-    <div>
-      <div class="eyebrow">Ahmedabad, India · Sem 3</div>
-      <h1>Maharshi Khamar</h1>
-      <div class="role">AI / Backend Engineer</div>
-      <p class="bio">Building and shipping production systems — four hackathon-built applications live right now, spanning LLM integration, real-time data, and full-stack architecture. B.Tech Cybersecurity student at Indus University, looking for a software engineering internship.</p>
+    <div class="stat-strip">
+      <div class="stat"><div class="num">4</div><div class="label">Live Systems</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Hackathons</div></div>
+      <div class="stat"><div class="num">Top 3</div><div class="label">Finish (CASSINI)</div></div>
     </div>
-    <nav class="links">
-      <a href="https://github.com/Maharshi-fyuf" target="_blank" rel="noopener">GitHub</a>
-      <a href="mailto:khamarmaharshi@gmail.com">Email</a>
-    </nav>
-  </header>
+  </div>
+</div>
+
+<div class="wrap">
 
   <section>
     <div class="section-label">Shipped Projects</div>
 
+    <div class="projects-grid">
     <div class="project">
       <div class="project-top">
         <div class="project-title-row">
@@ -385,6 +541,59 @@
         <span>React</span><span>Vite</span><span>Hono</span><span>Neon Postgres</span>
       </div>
     </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label">Hackathons &amp; Achievements</div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">CASSINI</span>
+        <span class="achieve-event">— compound-cascade disaster intelligence concept, Odoo × Indus Hackathon</span>
+      </div>
+      <span class="badge result">Top 3 · Virtual Round</span>
+    </div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">AssetFlow</span>
+        <span class="achieve-event">— Odoo Hackathon 2026</span>
+      </div>
+      <span class="badge pending">Result Pending</span>
+    </div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">CoreInventory</span>
+        <span class="achieve-event">— Odoo × Indus University Hackathon</span>
+      </div>
+      <span class="badge pending">Result Pending</span>
+    </div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">NagarAI</span>
+        <span class="achieve-event">— Vibe2Ship Hackathon (Coding Ninjas × Google for Developers)</span>
+      </div>
+      <span class="badge pending">Result Pending</span>
+    </div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">KrishiDrishti AI</span>
+        <span class="achieve-event">— ISRO Bharatiya Antariksh Hackathon 2026 (Team SuperNova)</span>
+      </div>
+      <span class="badge pending">Result Pending</span>
+    </div>
+
+    <div class="achieve-row">
+      <div class="achieve-left">
+        <span class="achieve-name">Prism</span>
+        <span class="achieve-event">— Redrob Track 1 Ideathon</span>
+      </div>
+      <span class="badge pending">Result Pending</span>
+    </div>
   </section>
 
   <section>
@@ -397,7 +606,7 @@
       <div class="vals">FastAPI, Node.js / Hono, PostgreSQL (Neon, Supabase), Firebase / Firestore, REST API design</div>
 
       <div class="cat">AI / LLM</div>
-      <div class="vals">Anthropic Claude API, Gemini API, OpenAI API, prompt engineering, RAG fundamentals</div>
+      <div class="vals">Anthropic Claude API, Gemini API, OpenAI API, prompt engineering</div>
 
       <div class="cat">Frontend</div>
       <div class="vals">React, Next.js, Vite, Tailwind CSS</div>
@@ -414,7 +623,6 @@
     <div class="section-label">In Progress</div>
     <div class="inprogress-item"><b>J.A.R.V.I.S.</b> — fully offline, air-gapped voice assistant. Ollama (Llama 3.2) + Vosk STT for local OS automation.</div>
     <div class="inprogress-item"><b>Crucible</b> — multi-agent AI DevSecOps orchestration pipeline with ring-topology agent roles and execution-based red-teaming.</div>
-    <div class="inprogress-item"><b>CoreInventory</b> — relational database architecture for modular inventory tracking. Odoo × Indus University Hackathon.</div>
   </section>
 
   <footer>
